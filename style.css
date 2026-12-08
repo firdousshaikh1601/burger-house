@@ -1,0 +1,394 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111111;
+    color: white;
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #171717;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo, footer h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span, footer span {
+    color: #ff7828;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff7828;
+}
+
+.cart-btn {
+    background: #ff7828;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 7%;
+    gap: 35px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline {
+    color: #ff7828;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span,
+.menu-section h2 span,
+.about-section h2 span,
+.contact-section h2 span {
+    color: #ff7828;
+}
+
+.hero-content > p:not(.tagline) {
+    color: #cccccc;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #ff7828;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.main-btn:hover,
+.burger-card button:hover {
+    background: #e45d0d;
+    transform: translateY(-3px);
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px #ff782833;
+}
+
+/* SPECIAL OFFER */
+.offer {
+    text-align: center;
+    background: #ff7828;
+    padding: 35px 15px;
+    color: white;
+}
+
+.offer h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* BURGER MENU */
+.menu-section {
+    text-align: center;
+    padding: 80px 7%;
+}
+
+.menu-section h2,
+.contact-section h2,
+.about-section h2 {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.burger-card {
+    background: #202020;
+    padding: 15px;
+    border-radius: 18px;
+    transition: 0.3s;
+    border: 1px solid #333;
+}
+
+.burger-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff7828;
+}
+
+.burger-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.burger-card h3 {
+    margin: 15px 0 8px;
+}
+
+.burger-card p {
+    color: #bbbbbb;
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.burger-card h4 {
+    color: #ff7828;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.burger-card button,
+.contact-section button {
+    background: #ff7828;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* ABOUT SECTION */
+.about-section {
+    background: #202020;
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.about-section p:not(.tagline) {
+    color: #cccccc;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.contact-section form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-section input,
+.contact-section textarea {
+    background: #202020;
+    border: 1px solid #444;
+    padding: 15px;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+}
+
+.contact-section textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* SHOPPING CART */
+.cart-panel {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    max-width: 90%;
+    height: 100vh;
+    background: #202020;
+    padding: 25px;
+    z-index: 200;
+    transition: 0.4s;
+    box-shadow: -5px 0 25px #0008;
+    overflow-y: auto;
+}
+
+.cart-panel.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.cart-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#cart-items p {
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #444;
+    padding: 15px 0;
+}
+
+.cart-item p {
+    color: #ccc;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* QUANTITY BUTTONS */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    background: #ff7828;
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.quantity-controls span {
+    font-weight: bold;
+}
+
+/* CART TOTAL AND CHECKOUT */
+.cart-panel h3 {
+    margin: 25px 0;
+    color: #ff7828;
+}
+
+.checkout-btn {
+    background: #ff7828;
+    border: none;
+    padding: 13px;
+    width: 100%;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #080808;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+footer p {
+    color: #999;
+    margin-top: 10px;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+@media (max-width: 950px) {
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .menu-section h2 {
+        font-size: 27px;
+    }
+}
